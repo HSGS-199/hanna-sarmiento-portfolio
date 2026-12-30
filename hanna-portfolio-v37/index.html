@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f4">
+  <meta name="description" content="Hanna Sophia Sarmiento — Data Science, Business Intelligence, Analytics, AI and Research Portfolio.">
+  <title>Hanna Sophia Sarmiento — Data Science & Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas class="data-canvas" id="data-canvas" aria-hidden="true"></canvas>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="Hanna Sophia, back to home">HS<span>.</span></a>
+    <button class="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a class="nav-link is-current" href="#home">Home</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#work">Projects</a>
+      <a class="nav-link" href="#research">Research</a>
+      <a class="nav-link" href="#credentials">Certifications</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to night mode" title="Switch theme">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.7"/><path d="M12 1.8v2.1M12 20.1v2.1M4.79 4.79l1.48 1.48m11.46 11.46 1.48 1.48M1.8 12h2.1m16.2 0h2.1M4.79 19.21l1.48-1.48M17.73 6.27l1.48-1.48"/></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg>
+      </button>
+    </nav>
+  </header>
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero section-wrap" id="home" data-section>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> DATA SCIENCE PORTFOLIO</p>
+        <h1>Hi, I’m<br><em>Hanna.</em></h1>
+        <hr class="hero-divider" aria-hidden="true">
+        <h2 class="hero-statement"><strong>Decoding complexity.</strong><em>Creating clarity through data.</em></h2>
+        <p class="hero-description">Data science graduate working across analytics, business intelligence, machine learning, and research.</p>
+        <div class="hero-cta-row">
+          <a class="round-arrow" href="#about" aria-label="Explore my background">↓</a>
+          <a class="text-action" href="#about">Explore my background <span>↗</span></a>
+        </div>
+        <div class="hero-proof"><span>MAGNA CUM LAUDE</span><i></i><span>BS DATA SCIENCE</span><i></i><span>MANILA, PH</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Portrait of Hanna Sophia Sarmiento">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-orbit orbit-three"></div>
+        <div class="orbit-node node-a"></div><div class="orbit-node node-b"></div><div class="orbit-node node-c"></div>
+        <div class="hero-globe"><div class="globe-grid"></div><div class="globe-glow"></div></div>
+        <div class="hero-portrait-frame"><img src="assets/images/profile.webp" alt="Hanna Sophia Sarmiento, professional portrait" fetchpriority="high"></div>
+        <div class="floating-note note-top"><span class="note-spark">✦</span><span>Analyze · Discover · Innovate</span></div>
+        <div class="floating-note note-bottom"><small>FOCUS AREAS</small><strong>Analytics / AI / BI</strong></div>
+        <div class="hero-index">01 — INSIGHT<br>02 — IMPACT</div>
+      </div>
+      <div class="hero-bottom"><span>PORTFOLIO / 2026</span><span class="scroll-hint">SCROLL TO EXPLORE <b>↓</b></span><span>DESIGNED BY HANNA SOPHIA SARMIENTO</span></div>
+    </section>
+
+    <div class="ticker" aria-label="Areas of interest"><div class="ticker-track"><div class="ticker-group"><span>DATA ANALYTICS</span><b>✳</b><span>MACHINE LEARNING</span><b>✳</b><span>BUSINESS INTELLIGENCE</span><b>✳</b><span>TEXT MINING</span><b>✳</b><span>AI-ASSISTED WORKFLOWS</span><b>✳</b></div><div class="ticker-group" aria-hidden="true"><span>DATA ANALYTICS</span><b>✳</b><span>MACHINE LEARNING</span><b>✳</b><span>BUSINESS INTELLIGENCE</span><b>✳</b><span>TEXT MINING</span><b>✳</b><span>AI-ASSISTED WORKFLOWS</span><b>✳</b></div></div></div>
+
+    <!-- ABOUT + EDUCATION: deliberately integrated as one composition -->
+    <section class="about section-wrap" id="about" data-section>
+      <div class="about-layout">
+        <div class="about-copy reveal">
+          <p class="section-kicker">01 / THE PERSON BEHIND THE DATA</p>
+          <h2>Turning complex data into<br><em>meaningful decisions.</em></h2>
+          <div class="about-body-group">
+            <p class="about-body">From developing predictive models and analyzing large datasets to building AI-powered workflows and communicating research findings, I enjoy tackling complex problems through analytical thinking and technology.</p>
+          </div>
+          <div class="education-inline">
+            <span class="mini-label">EDUCATION / UNIVERSITY OF THE EAST</span>
+            <div class="education-mainline"><strong>BS Data Science</strong></div>
+            <span class="education-subline">College of Computer Studies and Systems</span>
+          </div>
+          <div class="about-mini-stats" aria-label="Selected research and professional achievements">
+            <div><strong>6,348+</strong><span>DATASETS ANALYZED</span></div>
+            <div><strong>4</strong><span>ML MODELS DEVELOPED</span></div>
+            <div><strong>41</strong><span>STAKEHOLDERS TRAINED</span></div>
+            <div><strong>5</strong><span>INTERNATIONAL RESEARCH PAPERS</span></div>
+          </div>
+        </div>
+        <div class="about-visual reveal">
+          <div class="about-photo-orbit"></div>
+          <figure class="graduation-photo formal-graduation-photo"><img src="assets/images/graduation-portrait-enhanced.webp" alt="Formal graduation portrait of Hanna Sophia Sarmiento in her University of the East academic gown" loading="lazy"><figcaption><span>ACADEMIC DISTINCTION</span><strong>Magna Cum Laude</strong></figcaption></figure>
+          <div class="degree-card stage-photo-card" aria-label="Graduation ceremony photograph">
+            <img src="assets/images/graduation-ceremony.webp" alt="Hanna receiving academic recognition on stage at the University of the East graduation ceremony" loading="lazy">
+            <div><span>GRADUATION CEREMONY</span><strong>University of the East</strong></div>
+          </div>
+          <div class="about-sticker"><span>THINK DEEPLY</span><i>✳</i><span>BUILD USEFULLY</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="projects section-wrap" id="work" data-section>
+      <div class="section-heading reveal"><div><p class="section-kicker">02 / SELECTED WORK</p><h2>From raw data<br>to <em>real insight.</em></h2></div><p class="section-aside">A selection of projects exploring machine learning, language, and research integrity.</p></div>
+      <article class="featured-project reveal">
+        <div class="featured-art predscan-art">
+          <div class="art-topline"><span>ML CLASSIFICATION / CONCEPT VIEW</span><span>01 — 03</span></div>
+          <div class="predscan-orbit orbit-x"></div><div class="predscan-orbit orbit-y"></div>
+          <div class="predscan-brand-plaque"><img src="assets/images/predscan-logo.png" alt="PredScan official project logo"></div>
+          <div class="model-flow">
+            <div class="flow-card pdf-card"><span class="pdf-symbol">PDF</span><span>RESEARCH<br>ARTICLE</span></div>
+            <div class="flow-connector"><i></i><b>→</b><i></i></div>
+            <div class="flow-card model-card"><small>MODEL OUTPUT</small><strong>CLASSIFY</strong><div class="model-meter"><i></i></div><span>ARTICLE-LEVEL INDICATORS</span></div>
+          </div>
+          <div class="feature-art-footer"><span>FEATURE EXTRACTION</span><span>MODEL EVALUATION</span><span>VISUAL ANALYTICS</span></div>
+          <div class="art-corner-mark">PRED / SCAN</div>
+        </div>
+        <div class="featured-info">
+          <div class="project-heading-row"><span class="project-type">01 / MACHINE LEARNING · RESEARCH</span></div>
+          <div class="featured-title-line">
+            <h3>PredScan</h3>
+            <div class="predscan-conference-note"><strong>AAIML 2026</strong><span>Tokyo, Japan</span></div>
+          </div>
+          <p class="project-subtitle">A Machine Learning Approach to Detecting Suspected Predatory Open Access Journals</p>
+          <p class="predscan-role-line">LEAD RESEARCHER <i></i> SEP 2024 — APR 2025</p>
+          <p class="project-blurb">Exploring how machine learning can help researchers identify potentially predatory journals through article-level indicators and model evaluation.</p>
+          <div class="tag-row"><span>Python</span><span>Machine Learning</span><span>NLP</span><span>Feature Engineering</span><span>Web Application</span></div>
+          <div class="project-metrics predscan-card-metrics">
+            <div><strong>5,000</strong><small>ARTICLES IN DATASET</small></div>
+            <div><strong>8</strong><small>ENGINEERED FEATURES</small></div>
+            <div><strong>3</strong><small>MODELS EVALUATED</small></div>
+            <div><strong>1</strong><small>MODEL DEPLOYED</small></div>
+          </div>
+          <button class="project-link predscan-open-details" type="button" aria-haspopup="dialog" aria-controls="predscan-detail-viewer">Explore project details <span>↗</span></button>
+        </div>
+      </article>
+      <div class="project-grid">
+        <article class="project-card reveal">
+          <div class="project-art speech-art"><img src="assets/images/research-unigram.webp" alt="Unigram frequency analysis chart from the Philippine presidential speeches research presentation" loading="lazy"><span class="art-label">TEXT ANALYTICS / 1986—2025</span><div class="art-data"><strong>47</strong><span>SPEECHES<br>ANALYZED</span></div></div>
+          <div class="project-card-body"><p class="project-type">02 / NLP · TEXT MINING</p><h3>Leadership in Context</h3><p>Compared rhetoric, recurring themes, and sentiment across Philippine presidential speeches.</p><div class="tag-row"><span>R</span><span>SAS</span><span>LDA</span><span>Sentiment</span></div><div class="project-links"><button class="project-link presentation-view-trigger" type="button" data-presentation-src="assets/documents/leadership-in-context-icite2025.pdf" data-dialog-title="Leadership in Context · Research Presentation" aria-haspopup="dialog" aria-controls="presentation-viewer">View research presentation <span>↗</span></button></div></div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-art japan-art"><span class="art-label">MEDIA / THEMATIC EXPLORATION</span><div class="jp-orbit"><span>JP</span></div><div class="jp-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>FRAMING<br>THE STORY</small></div>
+          <div class="project-card-body"><p class="project-type">03 / RESEARCH · TEXT ANALYTICS</p><h3>Media Representation of Japan</h3><p>Explored how Japan is represented in Philippine online news through text analysis and thematic investigation.</p><div class="tag-row"><span>Text Mining</span><span>Media Analysis</span><span>600 Articles</span></div><button class="project-link presentation-view-trigger" type="button" data-presentation-src="assets/documents/media-representation-japan-research-paper.pdf" data-dialog-title="Media Representation of Japan · Full Research Paper" aria-haspopup="dialog" aria-controls="presentation-viewer">View Full Research Paper <span>↗</span></button></div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-art journal-art"><span class="art-label">PREDATORY OPEN ACCESS / 2024</span><div class="journal-stack"><span>RESEARCH</span><span>JOURNAL</span><span>SCREENING</span></div><div class="journal-orbit"></div></div>
+          <div class="project-card-body"><p class="project-type">04 / PUBLISHED RESEARCH · ACM</p><h3>Predicting Suspected Predatory Journals</h3><p>Applied logistic regression to examine patterns in computing journal articles.</p><div class="tag-row"><span>Logistic Regression</span><span>ACM</span></div><a class="project-link" href="https://dl.acm.org/doi/abs/10.1145/3639233.3639254" target="_blank" rel="noopener noreferrer">View ACM Publication <span>↗</span></a></div>
+        </article>
+      </div>
+      <div class="toolkit-strip reveal" aria-label="Technical and analytics skills">
+        <div class="toolkit-heading"><p class="section-kicker">THE TOOLS BEHIND THE INSIGHT</p><strong>Technical range.<br><em>Analytical mindset.</em></strong></div>
+        <div class="toolkit-groups">
+          <div class="toolkit-group"><span>TECHNOLOGY</span><div class="toolkit-tags"><b>Python</b><b>SQL</b><b>R</b><b>SAS</b><b>Excel</b><b>Power BI</b><b>Power Query</b><b>Tableau</b><b>Alteryx</b></div></div>
+          <div class="toolkit-group"><span>ANALYTICS</span><div class="toolkit-tags"><b>Data Analysis</b><b>Visualization</b><b>Statistical Analysis</b><b>Machine Learning</b><b>NLP & Text Mining</b><b>ETL</b><b>Data Pipeline</b><b>Data Validation</b><b>Reporting</b><b>Storytelling</b></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="experience section-wrap" id="experience" data-section>
+      <div class="experience-composition">
+        <div class="experience-intro reveal">
+          <p class="section-kicker">03 / EXPERIENCE</p>
+          <h2>Competitive<br>Intelligence<br><em>Internship.</em></h2>
+          <p class="experience-company">JobStreet by SEEK</p><p>Contributing to smarter decisions through market research, data analysis, and AI-powered insights.</p>
+          <div class="experience-date"><span></span> JAN — APR 2026</div>
+          <div class="experience-line"><i></i></div>
+        </div>
+        <div class="experience-photo reveal">
+          <div class="photo-chip"><span>●</span> Market Research<br>& AI Solutions</div>
+          <div class="experience-image-frame"><img src="assets/images/jobstreet-team.webp" alt="Hanna and colleagues during a JobStreet AI prompt library demonstration" loading="lazy"></div>
+          <div class="photo-bottom-chip"><span>↗</span> Turning Data into<br>Actionable Insights</div>
+        </div>
+        <div class="experience-overview reveal">
+          <div class="window-dots"><i></i><i></i><i></i></div>
+          <p class="overview-label">PROJECT OVERVIEW</p>
+          <p class="overview-copy">Worked at the intersection of data, AI, and business strategy to build competitive intelligence solutions that supported decision-making and sales efficiency.</p>
+          <div class="impact-stats"><div><strong>6+</strong><span>Job platforms<br>researched</span></div><div><strong>41</strong><span>Stakeholders<br>trained</span></div><div><strong>~20 min <b>→</b><br>near real-time</strong><span>Research turnaround</span></div></div>
+          <div class="contribution-list"><strong>KEY CONTRIBUTIONS</strong><ul><li>Built a centralized competitive intelligence system.</li><li>Developed an AI-powered prompt library.</li><li>Created playbooks and standardized competitor datasets.</li><li>Delivered training and presented insights to senior leadership.</li></ul></div>
+        </div>
+        <div class="experience-backdrop" aria-hidden="true"><div class="backdrop-globe"></div><div class="backdrop-wave"></div></div>
+      </div>
+    </section>
+
+    <!-- RESEARCH + PUBLICATIONS: one continuous orbital environment -->
+    <section class="research section-wrap" id="research" data-section>
+      <div class="research-orbit" aria-hidden="true">
+        <span class="research-globe"></span>
+        <span class="research-orbit-path orbit-path-one"></span>
+        <span class="research-orbit-path orbit-path-two"></span>
+        <span class="research-star star-one"></span>
+        <span class="research-star star-two"></span>
+        <span class="research-star star-three"></span>
+        <span class="research-satellite"></span>
+      </div>
+
+      <div class="research-hero">
+        <div class="research-heading reveal">
+          <p class="section-kicker">04 / INTERNATIONAL EXPERIENCE</p>
+          <h2>Research<br>that<br><em>travels.</em></h2>
+          <p>Sharing data-driven insights on a global stage, from the Philippines to Vietnam.</p>
+          <button class="round-link presentation-view-trigger" type="button" data-presentation-src="assets/documents/leadership-in-context-icite2025.pdf" aria-haspopup="dialog" aria-controls="presentation-viewer"><span>→</span> Explore the presentation</button>
+        </div>
+
+        <figure class="research-photo research-carousel reveal" data-research-carousel aria-roledescription="carousel" aria-label="ICITE 2025 research presentation photographs">
+          <div class="research-carousel-stage">
+            <div class="research-slide is-active" data-caption="RESEARCH PRESENTATION / HO CHI MINH CITY" aria-hidden="false">
+              <img src="assets/images/research-carousel/01-research-presentation.webp" alt="Hanna presenting presidential rhetoric research on stage at ICITE 2025 in Ho Chi Minh City" loading="eager" fetchpriority="high">
+            </div>
+            <div class="research-slide" data-caption="CONFERENCE EXPERIENCE / ICITE 2025" aria-hidden="true">
+              <img src="assets/images/research-carousel/02-conference-experience.webp" alt="Hanna standing in front of the ICITE 2025 conference backdrop in Vietnam" loading="lazy">
+            </div>
+            <div class="research-slide" data-caption="RESEARCH SHOWCASE / PRESIDENTIAL SPEECH ANALYSIS" aria-hidden="true">
+              <img src="assets/images/research-carousel/03-research-showcase.webp" alt="Hanna presenting the research title on Philippine presidential speeches at the conference podium" loading="lazy">
+            </div>
+          </div>
+          <div class="research-carousel-footer">
+            <figcaption class="photo-caption" aria-live="polite">RESEARCH PRESENTATION / HO CHI MINH CITY</figcaption>
+            <div class="research-carousel-dots" role="group" aria-label="Choose a conference photograph">
+              <button class="research-carousel-dot is-active" type="button" data-carousel-index="0" aria-label="Show photo 1 of 3: Research Presentation" aria-pressed="true"></button>
+              <button class="research-carousel-dot" type="button" data-carousel-index="1" aria-label="Show photo 2 of 3: Conference Experience" aria-pressed="false"></button>
+              <button class="research-carousel-dot" type="button" data-carousel-index="2" aria-label="Show photo 3 of 3: Research Showcase" aria-pressed="false"></button>
+            </div>
+          </div>
+        </figure>
+
+        <div class="conference-panel reveal">
+          <div class="conference-logos" aria-label="ICITE 2025 conference partner institutions">
+            <img class="partner-logo psite-logo" src="assets/images/conference-logos/psite-logo.png" alt="Philippine Society of Information Technology Educators logo" loading="eager">
+            <img class="partner-logo iuh-logo" src="assets/images/conference-logos/industrial-university-hcmc-logo.png" alt="Industrial University of Ho Chi Minh City logo" loading="eager">
+            <img class="partner-logo sgu-logo" src="assets/images/conference-logos/saigon-university-logo.png" alt="Saigon University logo" loading="eager">
+          </div>
+          <div class="icite-official-lockup" aria-label="ICITE 2025 official conference logo">
+            <img src="assets/images/conference-logos/icite-2025-logo.png" alt="ICITE 2025" loading="eager">
+          </div>
+          <p class="conference-full">INTERNATIONAL CONFERENCE ON<br>INFORMATION TECHNOLOGY EDUCATION</p>
+          <div class="conference-rule conference-rule--after-name"></div>
+          <p class="conference-theme">Global Synergy in IT Education:<br>Advancing Research Innovation<br>in the Age of Artificial Intelligence</p>
+          <div class="conference-rule conference-rule--after-theme"></div>
+          <div class="conference-meta">
+            <div class="conference-detail"><span aria-hidden="true">▦</span> November 27–29, 2025</div>
+            <div class="conference-detail"><span aria-hidden="true">⌖</span> Ho Chi Minh City, Vietnam</div>
+          </div>
+          <p class="conference-note">Presented research on the comparative analysis of rhetoric, key themes, and sentiments in Philippine presidential speeches</p>
+          <button class="conference-link research-certificate-trigger" type="button"
+            data-image="assets/images/certificates/psite-research-presenter.webp"
+            data-pdf="assets/documents/psite-research-presenter-certificate.pdf"
+            data-alt="ICITE 2025 Certificate of Appreciation recognizing Hanna Sophia G. Sarmiento as a Research Presenter"
+            data-title="Research Presenter · Certificate of Appreciation"
+            data-meta="ICITE 2025 · November 29, 2025 · Ho Chi Minh City, Vietnam"
+            data-intro="Research Title: Leadership in Context: A Comparative Analysis of Rhetoric, Key Themes, and Sentiments in Philippine Presidential Speeches">View Certificate <span>→</span></button>
+        </div>
+      </div>
+
+      <div class="publication-heading reveal">
+        <p class="section-kicker">PUBLICATIONS / SELECTED COLLABORATIONS</p>
+      </div>
+      <div class="publication-grid">
+        <article class="publication-card reveal">
+          <div class="publication-icon books-icon" aria-hidden="true"><span class="publication-orbit-ring"></span><span class="publication-book book-one"></span><span class="publication-book book-two"></span><span class="publication-book book-three"></span><span class="publication-art-caption">ACADEMIC STUDY</span></div>
+          <div class="publication-copy"><p class="project-type">APSCE · ICCE 2024 / CO-AUTHOR</p><h3>Factors Contributing to the Negative Online Learning Academic Self-Concept of College Students</h3><p>Quantitative analysis of survey responses from 501 students.</p><a href="https://library.apsce.net/index.php/ICCE/article/view/4962" target="_blank" rel="noopener noreferrer">View APSCE publication ↗</a></div>
+          <div class="publication-mark">01</div>
+        </article>
+        <article class="publication-card reveal">
+          <div class="publication-icon journal-icon" aria-hidden="true"><span class="publication-orbit-ring"></span><span class="publication-chart"><i style="--bar:38%"></i><i style="--bar:58%"></i><i style="--bar:76%"></i><i style="--bar:93%"></i><i style="--bar:66%"></i></span><span class="publication-art-caption">JOURNAL ANALYSIS</span></div>
+          <div class="publication-copy"><p class="project-type">ACM · 2024 / CO-AUTHOR</p><h3>Predicting Suspected Predatory Open Access Computing Journals:</h3><p>Applied logistic regression to analyze 200 journal articles and identify predictive patterns.</p><a href="https://dl.acm.org/doi/abs/10.1145/3639233.3639254" target="_blank" rel="noopener noreferrer">View ACM publication ↗</a></div>
+          <div class="publication-mark">02</div>
+        </article>
+      </div>
+
+      <div class="research-contribution reveal">
+        <span class="contribution-icon" aria-hidden="true">✳</span>
+        <div class="research-contribution-copy"><p class="project-type">ACADEMIC CONTRIBUTION</p><strong>Research Annotator</strong><p>Recognized for annotation service on “The Roles of ChatGPT and Teachers in Students’ Programming Outcomes: A Systematic Review and Qualitative Comparative Analysis.”</p></div>
+        <div class="contribution-actions">
+          <div class="contribution-affiliation"><img src="assets/images/linkoping-university-logo.png" alt="Linköping University logo"><span>Affiliation shown on certificate</span></div>
+          <button class="research-certificate-trigger" type="button" data-image="assets/images/certificates/research-annotator-certificate.png" data-pdf="assets/documents/research-annotator-certificate.pdf" data-alt="Certificate of Appreciation recognizing Hanna Sophia G. Sarmiento as a research annotator" data-title="Research Annotator · Certificate of Appreciation" data-meta="August 22, 2026 · Academic Research Contribution" data-skills-label="Contribution Highlights" data-skills="Research annotation for a systematic review|Academic literature review support|Qualitative comparative analysis support" data-institution-image="assets/images/linkoping-university-logo.png" data-institution-alt="Linköping University logo" data-institution-name="Institutional affiliation shown on certificate">View Certificate ↗</button>
+        </div>
+      </div>
+
+      <div class="sas-highlight reveal">
+        <div class="sas-emblem sas-emblem--top-finalist"><span>TOP</span><strong>FINALIST</strong></div>
+        <div><p class="project-type">SAS CURIOSITY CUP 2025</p><h3>Team ByteStorm · International Research Competition</h3><p>Recognized among the finalist teams for research on Philippine presidential rhetoric, themes, and sentiment.</p><a href="https://communities.sas.com/t5/SAS-Communities-Library/Team-ByteStorm-Finalist-of-The-Curiosity-Cup-2025/ta-p/976869" target="_blank" rel="noopener noreferrer">Read the SAS feature ↗</a></div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="credentials section-wrap" id="credentials" data-section>
+      <div class="credentials-layout">
+        <div class="credentials-intro reveal"><p class="section-kicker">05 / SKILLS & CREDENTIALS</p><h2>Always learning.<br><em>Always building.</em></h2><p>Credentials, curiosity, and continuous learning that power my data science journey.</p><a class="round-link" href="#credential-grid"><span>→</span> View my credentials</a><div class="credential-footnote">BUILDING EXPERTISE, ONE MILESTONE AT A TIME</div></div>
+        <div class="credential-grid" id="credential-grid">
+          <button class="credential-card reveal" type="button" data-image="assets/images/certificates/datacamp-data-engineer.webp" data-alt="DataCamp Data Engineer certificate" data-title="Data Engineer" data-meta="DataCamp · Jun 2026" data-skills="Database design & schema interpretation|SQL data extraction, joins & aggregation|Data pipelines & cloud storage|Python data processing, quality & validation"><img src="assets/images/certificates/datacamp-data-engineer.webp" alt="DataCamp Data Engineer certificate" loading="lazy"><strong>Data Engineer</strong><span>DataCamp · Jun 2026</span><small>View certificate ↗</small></button>
+          <button class="credential-card reveal" type="button" data-image="assets/images/certificates/datacamp-sql-associate.webp" data-alt="DataCamp SQL Associate certificate" data-title="SQL Associate" data-meta="DataCamp · Aug 2026" data-skills="Database schema & design concepts|SQL extraction, joins & aggregation|Data cleaning, quality & validation|PostgreSQL metrics & exploratory analysis"><img src="assets/images/certificates/datacamp-sql-associate.webp" alt="DataCamp SQL Associate certificate" loading="lazy"><strong>SQL Associate</strong><span>DataCamp · Aug 2026</span><small>View certificate ↗</small></button>
+          <button class="credential-card reveal" type="button" data-image="assets/images/certificates/alteryx-designer-core.webp" data-alt="Alteryx Designer Core certificate" data-title="Designer Core Certified" data-meta="Alteryx · May 2026" data-skills="Input/output & data preparation|Data cleansing, formulas & filtering|Data blending: joins, unions & appends|Data Pipeline Development"><img src="assets/images/certificates/alteryx-designer-core.webp" alt="Alteryx Designer Core certificate" loading="lazy"><strong>Designer Core Certified</strong><span>Alteryx · May 2026</span><small>View certificate ↗</small></button>
+          <button class="credential-card reveal" type="button" data-image="assets/images/certificates/lean-six-sigma-yellow-belt.webp" data-alt="Lean Six Sigma Yellow Belt certificate" data-title="Lean Six Sigma Yellow Belt" data-meta="MF Treinamentos · Mar 2026" data-intro="Practical methods for improving workflows by identifying bottlenecks, reducing errors and unnecessary work, and supporting consistent quality." data-skills="Process mapping & bottleneck identification|Root cause analysis & corrective action|Waste identification & workflow efficiency|DMAIC-based process & quality improvement"><img src="assets/images/certificates/lean-six-sigma-yellow-belt.webp" alt="Lean Six Sigma Yellow Belt certificate" loading="lazy"><strong>Lean Six Sigma Yellow Belt</strong><span>MF Treinamentos · Mar 2026</span><small>View certificate ↗</small></button>
+          <button class="credential-card reveal" type="button" data-image="assets/images/certificates/google-ai-essentials.webp" data-pdf="assets/documents/google-ai-essentials.pdf" data-verify="https://coursera.org/verify/specialization/1QUBLL5ABJZ1" data-alt="Google AI Essentials Coursera specialization certificate" data-title="Google AI Essentials" data-meta="Coursera · Jul 2025 · Five-course specialization" data-skills="AI fundamentals & generative AI applications|Prompt design & effective instructions|Responsible AI use & limitations|AI-assisted productivity & workflow integration"><img src="assets/images/certificates/google-ai-essentials.webp" alt="Google AI Essentials certificate" loading="lazy"><strong>Google AI Essentials</strong><span>Coursera · Jul 2025</span><small>View certificate ↗</small></button>
+          <button class="credential-card reveal" type="button" data-image="assets/images/certificates/ai-for-good-student.webp" data-pdf="assets/documents/ai-for-good-student.pdf" data-alt="AI for Good Workshop certificate issued by AI Singapore" data-title="AI For Good Workshop" data-meta="AI Singapore · Apr 2025" data-skills="AI fundamentals & everyday applications|Machine learning concepts|AI ethics & responsible use|Hands-on AI exploration"><img src="assets/images/certificates/ai-for-good-student.webp" alt="AI for Good Workshop certificate" loading="lazy"><strong>AI For Good Workshop</strong><span>AI Singapore · Apr 2025</span><small>View certificate ↗</small></button>
+        </div>
+      </div>
+      <div class="additional-credential reveal"><span class="additional-mark">XL</span><div><p class="project-type">IBM · JUL 2025</p><strong>Excel Basics for Data Analysis</strong><span>Additional credential · IBM</span></div><span class="additional-note">DATA & ANALYTICS</span><button class="additional-credential-view" type="button" data-image="assets/images/certificates/ibm-excel-basics-preview.png" data-pdf="assets/documents/ibm-excel-basics.pdf" data-verify="https://coursera.org/verify/8AFZDCYG7HZG" data-alt="IBM Excel Basics for Data Analysis certificate" data-title="Excel Basics for Data Analysis" data-meta="IBM · Jul 12, 2025" data-skills="Data acquisition, cleaning & dataset preparation|Excel formulas, functions & lookup techniques|Data manipulation, filtering & structuring|PivotTable analysis & data summarization">View certificate ↗</button></div>
+      <div class="additional-credential reveal"><span class="additional-mark sap-mark">SAP</span><div><p class="project-type">ASEAN DATA SCIENCE EXPLORERS · 2025</p><strong>SAP Analytics Cloud Training</strong><span>Certificate of Participation · ASEAN Foundation & SAP</span></div><span class="additional-note">CLOUD ANALYTICS</span><button class="additional-credential-view" type="button" data-image="assets/images/certificates/sap-analytics-cloud-training-preview.png" data-pdf="assets/documents/sap-analytics-cloud-training.pdf" data-alt="ASEAN Data Science Explorers 2025 SAP Analytics Cloud training certificate of participation" data-title="SAP Analytics Cloud Training" data-meta="ASEAN Data Science Explorers 2025 · Certificate of Participation" data-skills="SAP Analytics Cloud fundamentals|Data exploration & analysis|Data visualization & storytelling|Data-driven problem solving">View certificate ↗</button></div>
+    </section>
+
+    <!-- CONTACT -->
+    <footer class="contact section-wrap" id="contact" data-section>
+      <div class="contact-orbit" aria-hidden="true"><span></span><i></i></div>
+      <p class="section-kicker">06 / THE NEXT CONVERSATION</p>
+      <h2>Let’s make<br><em>something meaningful.</em></h2>
+      <p class="contact-summary">Interested in analytics, data, research, or a thoughtful collaboration? Let’s connect.</p>
+      <div class="contact-actions">
+        <a class="contact-primary contact-action-card contact-linkedin" href="https://www.linkedin.com/in/hannasarmiento/" target="_blank" rel="noreferrer">
+          <span class="contact-action-icon contact-linkedin-icon" aria-hidden="true">in</span>
+          <span class="contact-action-copy"><small>PROFESSIONAL NETWORK</small><strong>Connect on LinkedIn</strong></span>
+          <span class="contact-action-arrow" aria-hidden="true">↗</span>
+        </a>
+        <button class="contact-email contact-action-card contact-email-action" type="button" data-copy-email="sarmientohanna91@gmail.com" aria-label="Copy email address sarmientohanna91@gmail.com to clipboard">
+          <span class="contact-action-icon" aria-hidden="true">✉</span>
+          <span class="contact-action-copy"><small aria-live="polite">COPY EMAIL ADDRESS</small><strong>sarmientohanna91@gmail.com</strong></span>
+          <span class="contact-action-arrow" aria-hidden="true">⧉</span>
+        </button>
+        <a class="contact-secondary" href="#home">Back to top ↑</a>
+      </div>
+      <div class="footer-line"><span>HANNA SOPHIA SARMIENTO</span><span>DATA SCIENCE · ANALYTICS · INTELLIGENCE</span><span>MANILA, PHILIPPINES</span></div>
+    </footer>
+  </main>
+
+  <dialog class="project-detail-viewer" id="predscan-detail-viewer" aria-label="PredScan project details">
+    <button class="project-detail-close" type="button" aria-label="Close PredScan project details">×</button>
+    <div class="project-detail-scroll">
+      <header class="predscan-detail-hero">
+        <div class="predscan-detail-title">
+          <p class="project-type">MACHINE LEARNING · RESEARCH · WEB APPLICATION</p>
+          <h2>PredScan</h2>
+          <p class="predscan-detail-subtitle">A Machine Learning Approach to Detecting Suspected Predatory Open Access Journals</p>
+          <div class="predscan-detail-meta"><span>LEAD RESEARCHER</span><i></i><span>SEPTEMBER 2024 — APRIL 2025</span></div>
+          <p class="predscan-detail-acceptance"><strong>ACCEPTED PAPER</strong> · International Conference on Advances in Artificial Intelligence and Machine Learning (AAIML 2026), Tokyo, Japan</p>
+        </div>
+        <div class="predscan-detail-brand"><img src="assets/images/predscan-logo.png" alt="PredScan logo"><span>ARTICLE-LEVEL JOURNAL SCREENING</span></div>
+      </header>
+
+      <section class="predscan-detail-stats" aria-label="PredScan project statistics">
+        <div><strong>5,000</strong><span>JOURNAL ARTICLES</span><small>Balanced dataset</small></div>
+        <div><strong>08</strong><span>ENGINEERED FEATURES</span><small>Linguistic and editorial</small></div>
+        <div><strong>03</strong><span>ML MODELS</span><small>Comparative evaluation</small></div>
+        <div><strong>GB</strong><span>DEPLOYED MODEL</span><small>Tuned Gradient Boosting</small></div>
+      </section>
+
+      <section class="predscan-detail-section">
+        <div class="predscan-section-heading"><span>01 / END-TO-END PIPELINE</span><h3>From article data<br><em>to a model-assisted assessment.</em></h3><p>PredScan brings article-level feature extraction, model development, and web application deployment into one workflow.</p></div>
+        <div class="predscan-pipeline">
+          <article><span class="pipeline-step">01</span><div class="pipeline-icon">PDF</div><h4>Dataset Collection</h4><p>Built a balanced dataset of 5,000 journal articles from legitimate and suspected predatory publishers across academic disciplines.</p></article>
+          <article><span class="pipeline-step">02</span><div class="pipeline-icon">08</div><h4>Feature Engineering</h4><p>Used Python, PyMuPDF, LanguageTool API, OpenAI API, and NLP libraries to engineer eight linguistic and editorial features.</p></article>
+          <article><span class="pipeline-step">03</span><div class="pipeline-icon">↧</div><h4>Preprocessing</h4><p>Prepared the data using KNN imputation, feature scaling, and structured preprocessing.</p></article>
+          <article><span class="pipeline-step">04</span><div class="pipeline-icon">RF</div><h4>Feature Selection</h4><p>Applied Recursive Feature Elimination with Cross-Validation (RFECV) to select informative features.</p></article>
+          <article><span class="pipeline-step">05</span><div class="pipeline-icon">ML</div><h4>Model Training</h4><p>Developed Binary Logistic Regression, Random Forest, and Gradient Boosting classifiers.</p></article>
+          <article><span class="pipeline-step">06</span><div class="pipeline-icon">↗</div><h4>Tuning & Evaluation</h4><p>Compared model performance, tuned hyperparameters, and assessed generalization before selecting a model.</p></article>
+          <article><span class="pipeline-step">07</span><div class="pipeline-icon">◎</div><h4>Application Deployment</h4><p>Integrated the tuned Gradient Boosting model into the PredScan web application.</p></article>
+        </div>
+      </section>
+
+      <section class="predscan-detail-section predscan-model-section">
+        <div class="predscan-section-heading"><span>02 / MODEL DEVELOPMENT</span><h3>Three classifiers.<br><em>One selected for deployment.</em></h3><p>The models were developed and compared, with tuned Gradient Boosting selected based on predictive performance and generalization.</p></div>
+        <div class="predscan-model-grid">
+          <article><span>MODEL 01</span><h4>Binary Logistic Regression</h4><p>Included as a statistical classification approach for the binary prediction task.</p></article>
+          <article><span>MODEL 02</span><h4>Random Forest</h4><p>Evaluated as an ensemble learning approach for identifying patterns across engineered features.</p></article>
+          <article class="selected-model"><span>SELECTED FOR DEPLOYMENT</span><h4>Gradient Boosting</h4><p>The tuned Gradient Boosting classifier was selected based on the comparative evaluation and generalization assessment.</p></article>
+        </div>
+      </section>
+
+      <section class="predscan-detail-section predscan-capabilities-section">
+        <div class="predscan-section-heading"><span>03 / DEPLOYED APPLICATION</span><h3>From uploaded article<br><em>to actionable output.</em></h3><p>The web application automates the analysis workflow for an uploaded journal article.</p></div>
+        <div class="predscan-app-flow">
+          <div><b>01</b><strong>Upload article</strong><span>Research article PDF</span></div><i>→</i>
+          <div><b>02</b><strong>Extract features</strong><span>Automated indicators</span></div><i>→</i>
+          <div><b>03</b><strong>Generate prediction</strong><span>Class and probability score</span></div><i>→</i>
+          <div><b>04</b><strong>Present insights</strong><span>Recommendation output</span></div>
+        </div>
+        <div class="predscan-capability-tags"><span>Automated Feature Extraction</span><span>Classification</span><span>Probability Scoring</span><span>Recommendation Generation</span></div>
+      </section>
+
+      <section class="predscan-detail-section predscan-tools-section">
+        <div class="predscan-section-heading"><span>04 / TECHNOLOGY STACK</span><h3>Tools behind the workflow</h3></div>
+        <div class="predscan-stack"><span>Python</span><span>PyMuPDF</span><span>LanguageTool API</span><span>OpenAI API</span><span>NLP Libraries</span><span>KNN Imputation</span><span>RFECV</span><span>Gradient Boosting</span></div>
+      </section>
+      <footer class="predscan-detail-footer"><span>PRED SCAN / MACHINE LEARNING RESEARCH</span><span>AAIML 2026 · TOKYO, JAPAN</span></footer>
+    </div>
+  </dialog>
+
+  <dialog class="certificate-viewer" id="certificate-viewer" aria-label="Certificate preview">
+    <button class="viewer-close" type="button" aria-label="Close certificate preview">×</button>
+    <div class="viewer-layout">
+      <div class="viewer-document"><img src="" alt="Expanded certificate"><p class="viewer-caption">CERTIFICATE PREVIEW · PRESS ESCAPE TO CLOSE</p></div>
+      <aside class="viewer-details" aria-live="polite">
+        <p class="viewer-eyebrow">CREDENTIAL OVERVIEW</p>
+        <h2 class="viewer-title">Certificate title</h2>
+        <p class="viewer-meta"></p>
+        <p class="viewer-intro" hidden></p>
+        <div class="viewer-institution" hidden><img src="" alt=""><span></span></div>
+        <div class="viewer-divider"></div>
+        <h3 class="viewer-skills-label">Skills Acquired</h3>
+        <ul class="viewer-skills"></ul>
+        <div class="viewer-links"><a class="viewer-pdf-link" target="_blank" rel="noreferrer" hidden>View original certificate PDF ↗</a><a class="viewer-verification-link" target="_blank" rel="noreferrer" hidden>Verify credential ↗</a></div>
+      </aside>
+    </div>
+  </dialog>
+
+  <dialog class="presentation-viewer" id="presentation-viewer" aria-label="Research presentation preview">
+    <button class="presentation-close" type="button" aria-label="Close presentation preview">×</button>
+    <iframe class="presentation-frame" title="Leadership in Context: ICITE 2025 research presentation" src="about:blank" loading="lazy"></iframe>
+  </dialog>
+</body>
+</html>
