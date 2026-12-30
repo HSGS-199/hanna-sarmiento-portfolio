@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -404,6 +404,14 @@
 
   <dialog class="presentation-viewer" id="presentation-viewer" aria-label="Research presentation preview">
     <button class="presentation-close" type="button" aria-label="Close presentation preview">×</button>
+    <section class="pdf-mobile-viewer" hidden aria-label="Mobile PDF viewer">
+      <div class="pdf-mobile-toolbar">
+        <span class="pdf-mobile-title">Research document</span>
+        <a class="pdf-mobile-open" href="#" target="_blank" rel="noopener noreferrer">Open original PDF ↗</a>
+      </div>
+      <p class="pdf-mobile-status" aria-live="polite">Preparing document…</p>
+      <div class="pdf-mobile-pages" aria-label="PDF pages"></div>
+    </section>
     <iframe class="presentation-frame" title="Leadership in Context: ICITE 2025 research presentation" src="about:blank" loading="lazy"></iframe>
   </dialog>
 </body>

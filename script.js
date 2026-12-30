@@ -10,7 +10,7 @@
   // Theme: light is the initial presentation; visitors can switch and their choice is remembered.
   let storedTheme = null;
   try { storedTheme = localStorage.getItem('hanna-portfolio-theme'); } catch (_) {}
-  const initialTheme = storedTheme === 'dark' || storedTheme === 'light' ? storedTheme : 'dark';
+  const initialTheme = storedTheme === 'dark' || storedTheme === 'light' ? storedTheme : 'light';
   root.dataset.theme = initialTheme;
   updateThemeControl(initialTheme);
 
@@ -318,28 +318,180 @@
     if (event.target === predscanViewer) predscanViewer.close();
   });
 
-  // Presentation viewer: keep the research PDF inside the portfolio, without a details panel or new tab.
+  // PDF viewer: desktop keeps the native iframe experience; mobile uses PDF.js canvas pages
+  // because several Android in-app browsers show only a file card for PDFs inside iframes.
   const presentationViewer = document.querySelector('#presentation-viewer');
   const presentationFrame = presentationViewer?.querySelector('.presentation-frame');
+  const mobilePdfViewer = presentationViewer?.querySelector('.pdf-mobile-viewer');
+  const mobilePdfTitle = presentationViewer?.querySelector('.pdf-mobile-title');
+  const mobilePdfOpen = presentationViewer?.querySelector('.pdf-mobile-open');
+  const mobilePdfStatus = presentationViewer?.querySelector('.pdf-mobile-status');
+  const mobilePdfPages = presentationViewer?.querySelector('.pdf-mobile-pages');
+  const mobilePdfMode = () => window.matchMedia('(max-width: 760px)').matches;
+  let activePdfLoadingTask = null;
+  let pdfJsPromise = null;
+  let pdfPageObserver = null;
+
+  function loadPdfJs() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if (pdfJsPromise) return pdfJsPromise;
+    const sources = [
+      {script: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', worker: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'},
+      {script: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js', worker: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'}
+    ];
+    pdfJsPromise = (async () => {
+      for (const source of sources) {
+        try {
+          await new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = source.script;
+            script.async = true;
+            script.onload = resolve;
+            script.onerror = () => { script.remove(); reject(new Error('PDF viewer library could not be loaded.')); };
+            document.head.append(script);
+          });
+          if (window.pdfjsLib) {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = source.worker;
+            return window.pdfjsLib;
+          }
+        } catch (_) { /* Try the alternate CDN before using the original-file fallback. */ }
+      }
+      throw new Error('The mobile PDF viewer could not be loaded.');
+    })();
+    return pdfJsPromise;
+  }
+
+  async function renderMobilePdf(source, title) {
+    if (!mobilePdfViewer || !mobilePdfPages || !mobilePdfStatus || !mobilePdfOpen) return;
+    if (activePdfLoadingTask) {
+      try { await activePdfLoadingTask.destroy(); } catch (_) {}
+      activePdfLoadingTask = null;
+    }
+    if (pdfPageObserver) { pdfPageObserver.disconnect(); pdfPageObserver = null; }
+    mobilePdfPages.replaceChildren();
+    mobilePdfTitle.textContent = title;
+    mobilePdfOpen.href = source;
+    mobilePdfStatus.textContent = 'Loading document…';
+    mobilePdfStatus.hidden = false;
+
+    try {
+      const pdfjs = await loadPdfJs();
+      const documentUrl = new URL(source, document.baseURI).href;
+      const loadingTask = pdfjs.getDocument({url: documentUrl, withCredentials: false});
+      activePdfLoadingTask = loadingTask;
+      const pdfDocument = await loadingTask.promise;
+      if (!presentationViewer?.open) return;
+      mobilePdfStatus.textContent = `${pdfDocument.numPages} page${pdfDocument.numPages === 1 ? '' : 's'} · Scroll to read`;
+      const pageElements = [];
+      for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber += 1) {
+        const pageShell = document.createElement('section');
+        pageShell.className = 'pdf-page-shell';
+        pageShell.dataset.pageNumber = String(pageNumber);
+        pageShell.setAttribute('aria-label', `Page ${pageNumber}`);
+        const canvas = document.createElement('canvas');
+        canvas.className = 'pdf-page-canvas';
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', `PDF page ${pageNumber}`);
+        pageShell.append(canvas);
+        mobilePdfPages.append(pageShell);
+        pageElements.push({pageShell, canvas, pageNumber, rendered: false});
+      }
+
+      const renderPage = async item => {
+        if (item.rendered || !presentationViewer?.open) return;
+        item.rendered = true;
+        try {
+          const page = await pdfDocument.getPage(item.pageNumber);
+          const baseViewport = page.getViewport({scale: 1});
+          const availableWidth = Math.max(260, mobilePdfPages.clientWidth - 16);
+          const scale = availableWidth / baseViewport.width;
+          const viewport = page.getViewport({scale});
+          const outputScale = Math.min(window.devicePixelRatio || 1, 2);
+          const context = item.canvas.getContext('2d', {alpha: false});
+          item.canvas.width = Math.floor(viewport.width * outputScale);
+          item.canvas.height = Math.floor(viewport.height * outputScale);
+          item.canvas.style.width = `${Math.floor(viewport.width)}px`;
+          item.canvas.style.height = `${Math.floor(viewport.height)}px`;
+          item.pageShell.classList.add('is-rendered');
+          await page.render({
+            canvasContext: context,
+            viewport,
+            transform: outputScale === 1 ? null : [outputScale, 0, 0, outputScale, 0, 0]
+          }).promise;
+          page.cleanup();
+        } catch (error) {
+          item.rendered = false;
+          item.pageShell.classList.add('pdf-page-error');
+          item.pageShell.textContent = `Page ${item.pageNumber} could not be displayed. Use “Open original PDF” above.`;
+          console.warn('PDF page render failed:', error);
+        }
+      };
+
+      if ('IntersectionObserver' in window) {
+        pdfPageObserver = new IntersectionObserver(entries => {
+          entries.filter(entry => entry.isIntersecting).forEach(entry => {
+            const item = pageElements[Number(entry.target.dataset.pageNumber) - 1];
+            if (item) { renderPage(item); pdfPageObserver?.unobserve(entry.target); }
+          });
+        }, {root: mobilePdfPages, rootMargin: '700px 0px'});
+        pageElements.forEach(item => pdfPageObserver.observe(item.pageShell));
+      } else {
+        for (const item of pageElements.slice(0, 3)) await renderPage(item);
+      }
+    } catch (error) {
+      mobilePdfStatus.textContent = 'This browser could not display the PDF inline. Use the button below to open the original file.';
+      console.warn('Mobile PDF viewer fallback:', error);
+    }
+  }
+
+  function openPresentationPdf(source, dialogTitle) {
+    if (!presentationViewer || !presentationFrame || !source) return;
+    presentationViewer.setAttribute('aria-label', dialogTitle);
+    if (mobilePdfMode() && mobilePdfViewer) {
+      presentationFrame.hidden = true;
+      mobilePdfViewer.hidden = false;
+      presentationFrame.src = 'about:blank';
+    } else {
+      if (mobilePdfViewer) mobilePdfViewer.hidden = true;
+      presentationFrame.hidden = false;
+      presentationFrame.title = dialogTitle;
+      presentationFrame.src = `${source}#toolbar=1&navpanes=0&view=FitH`;
+    }
+    if (typeof presentationViewer.showModal === 'function') presentationViewer.showModal();
+    else presentationViewer.setAttribute('open', '');
+    if (mobilePdfMode()) renderMobilePdf(source, dialogTitle);
+  }
+
   document.querySelectorAll('.presentation-view-trigger[data-presentation-src]').forEach(trigger => {
     trigger.addEventListener('click', () => {
-      if (!presentationViewer || !presentationFrame) return;
       const source = trigger.dataset.presentationSrc;
-      if (!source) return;
       const dialogTitle = trigger.dataset.dialogTitle || 'Research document preview';
-      presentationFrame.title = dialogTitle;
-      presentationViewer.setAttribute('aria-label', dialogTitle);
-      presentationFrame.src = `${source}#toolbar=1&navpanes=0&view=FitH`;
-      if (typeof presentationViewer.showModal === 'function') presentationViewer.showModal();
-      else presentationViewer.setAttribute('open', '');
+      openPresentationPdf(source, dialogTitle);
     });
   });
+
+  // On phones, open original certificate PDFs in the same PDF.js viewer instead of leaving
+  // users with an embedded-browser file card. Desktop keeps the existing new-tab PDF link.
+  pdfLink?.addEventListener('click', event => {
+    if (!mobilePdfMode() || !pdfLink.href) return;
+    event.preventDefault();
+    const source = pdfLink.href;
+    const title = viewerTitle?.textContent || 'Certificate PDF';
+    viewer?.close();
+    openPresentationPdf(source, title);
+  });
+
   document.querySelector('.presentation-close')?.addEventListener('click', () => presentationViewer?.close());
   presentationViewer?.addEventListener('click', event => {
     if (event.target === presentationViewer) presentationViewer.close();
   });
   presentationViewer?.addEventListener('close', () => {
-    if (presentationFrame) { presentationFrame.src = 'about:blank'; presentationFrame.title = 'Research document preview'; }
+    if (pdfPageObserver) { pdfPageObserver.disconnect(); pdfPageObserver = null; }
+    if (activePdfLoadingTask) { activePdfLoadingTask.destroy().catch(() => {}); activePdfLoadingTask = null; }
+    if (mobilePdfPages) mobilePdfPages.replaceChildren();
+    if (mobilePdfStatus) { mobilePdfStatus.textContent = ''; mobilePdfStatus.hidden = true; }
+    if (mobilePdfViewer) mobilePdfViewer.hidden = true;
+    if (presentationFrame) { presentationFrame.src = 'about:blank'; presentationFrame.title = 'Research document preview'; presentationFrame.hidden = false; }
     presentationViewer.setAttribute('aria-label', 'Research document preview');
   });
 
