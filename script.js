@@ -10,7 +10,7 @@
   // Theme: light is the initial presentation; visitors can switch and their choice is remembered.
   let storedTheme = null;
   try { storedTheme = localStorage.getItem('hanna-portfolio-theme'); } catch (_) {}
-  const initialTheme = storedTheme === 'dark' || storedTheme === 'light' ? storedTheme : 'light';
+  const initialTheme = storedTheme === 'dark' || storedTheme === 'light' ? storedTheme : 'dark';
   root.dataset.theme = initialTheme;
   updateThemeControl(initialTheme);
 
